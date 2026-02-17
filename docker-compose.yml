@@ -1,0 +1,56 @@
+services:
+  backend-go:
+    build:
+      context: ./backend-go
+      dockerfile: dockerfile
+    image: backend-go:latest
+    ports:
+      -"8000:8000"
+    networks:
+      - app-network
+
+
+
+
+
+  backend-php:
+    build: 
+      context: ./backend-php
+      dockerfile: dockerfile
+    image: backend-php:latest
+    ports:
+      -"9000:9000"
+    networks:
+      - app-network
+
+
+
+
+  database:
+    image: postgres:18
+    restart: unless-stopped
+    user: postgres
+    ports:
+      -"5432:5432"
+    environment:
+      - POSTGRES_DB=terminalwebsite
+      - POSTGRES_USER=nazarnagi
+      - POSTGRES_PASSWORD=admisn0617*
+    volumes:
+      -postgres-data:/var/lib/postgresql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+
+volumes:
+  postgres-data:
+
+networks:
+  app-network:
+    driver: bridge 
