@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NN | Terminal</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/terminal-style.css">
+    <link rel="shortcut icon" href="assets/images/terminal.svg" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+
+</head>
+<body>
+    <!-- content here -->
+    <main class="container">
+        <div class="terminal-container">
+            <div id="output"></div>
+            
+            <div id="header"> 
+                <p><span style="font-size: large;">$</span>nazar@terminal:~</p>
+                <div id="cursor"></div>
+            </div>
+            
+            <textarea autofocus id="userInput" placeholder="Type something..."></textarea>
+        </div>
+    </main>
+
+
+
+
+
+    <!-- Load jQuery (before custom scripts) -->
+    <script src="js/jquery.min.js"></script>
+    
+    <!-- Then load custom scripts -->
+    <script src="js/terminal.js"></script>
+</body>
+</html>

@@ -1,10 +1,10 @@
 -- 1. THE "FILESYSTEM" (Your Portfolio Items)
 CREATE TABLE projects (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    slug VARCHAR(50) NOT NULL UNIQUE,  -- e.g., 'wujhatrip' (typed by user)
-    name VARCHAR(100) NOT NULL,        -- e.g., 'WujhaTrip App'
-    description TEXT NOT NULL,         -- The content shown when 'cat wujhatrip' is typed
-    tech_stack VARCHAR(255),           -- e.g., 'PHP, MySQL, JS'
+    slug VARCHAR(50) NOT NULL UNIQUE,  
+    name VARCHAR(100) NOT NULL,        
+    description TEXT NOT NULL,         -- Show content in command like "cat file-name"
+    tech_stack VARCHAR(255),           -- 'PHP, Postgresql, JS'
     github_url VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

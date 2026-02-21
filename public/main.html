@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nazar | The Resilient Voyager</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>  
+    <!--Start of Header-->
+    <header class="sticky-top">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="branding">
+                    <img id="logo" src="assets/images/logo.png" alt="Logo">
+                    <h1>Nazar Nagi</h1>
+                    <p>Computer Engineer | Developer | IT</p>
+                </div>
+                <nav>
+                    <ul class="nav">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" href="terminal.html">Terminal</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="section-brightnes">
+                <button id="brightnessToggle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 8.59V6c0-.55-.45-1-1-1h-2.59L12.7 2.29a.996.996 0 0 0-1.41 0L8.58 5H5.99c-.55 0-1 .45-1 1v2.59L2.28 11.3a.996.996 0 0 0 0 1.41l2.71 2.71v2.59c0 .55.45 1 1 1h2.59l2.71 2.71c.2.2.45.29.71.29s.51-.1.71-.29l2.71-2.71h2.59c.55 0 1-.45 1-1v-2.59l2.71-2.71a.996.996 0 0 0 0-1.41l-2.71-2.71ZM12 9v7c-2.21 0-4-1.79-4-4s1.79-4 4-4z"></path>
+                    </svg>
+                </button>
+                <ul id="modeOptions">
+                    <li>
+                        <button class="mode-btn" data-mode="light">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 6.99a5.01 5.01 0 1 0 0 10.02 5.01 5.01 0 1 0 0-10.02M13 19h-2v3h2zm0-17h-2v3h2zM2 11h3v2H2zm17 0h3v2h-3zM4.22 18.36l.71.71.71.71 1.06-1.06 1.06-1.06-.71-.71-.71-.71-1.06 1.06zM19.78 5.64l-.71-.71-.71-.71-1.06 1.06-1.06 1.06.71.71.71.71 1.06-1.06zm-12.02.7L6.7 5.28 5.64 4.22l-.71.71-.71.71L5.28 6.7l1.06 1.06.71-.71zm8.48 11.32 1.06 1.06 1.06 1.06.71-.71.71-.71-1.06-1.06-1.06-1.06-.71.71z"></path>
+                            </svg> Light Mode
+                        </button>
+                    </li>
+                    <li>
+                        <button class="mode-btn" data-mode="dark">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.71 13.51c-.78.23-1.58.35-2.38.35-4.52 0-8.2-3.68-8.2-8.2 0-.8.12-1.6.35-2.38a1.002 1.002 0 0 0-1.25-1.25A10.17 10.17 0 0 0 2 11.8C2 17.42 6.58 22 12.2 22c4.53 0 8.45-2.91 9.76-7.24a1.002 1.002 0 0 0-1.25-1.25"></path><path d="m16 8 .94-2.06L19 5l-2.06-.94L16 2l-.94 2.06L13 5l2.06.94zm4.25-.5-.55 1.2-1.2.55 1.2.55.55 1.2.55-1.2 1.2-.55-1.2-.55z"></path>
+                            </svg> Dark Mode
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <!--End of Header-->
+
+    <!--Start of Main Content-->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section-home py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Welcome</h2>
+                <p class="text-center">Your introduction goes here</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-about py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">About Me</h2>
+                <p class="text-center">Your about content goes here</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section-projects py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Projects</h2>
+                <div class="row projects-grid">
+                    <!-- Project items go here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section-skills py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Skills</h2>
+                <div class="skills-list">
+                    <!-- Skills items go here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-contact py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Contact</h2>
+                <p class="text-center">Your contact information goes here</p>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="mapSection" class="section-map py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Map</h2>
+                <div id="map"></div>
+            </div>
+        </section>
+    </main>
+    <!--End of Main Content-->
+      
+    <!--Start of Footer-->
+    <footer class="py-4">
+        <div class="container">
+            <p id="rightsSection" class="text-center"></p>
+            <div class="social-links">
+                <!-- Social media links go here -->
+            </div>
+        </div>
+    </footer>
+    <!--End of Footer-->
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
