@@ -1,56 +1,269 @@
+# ========================================
+# DOCKER COMPOSE CONFIGURATION
+# ========================================
+# Purpose: Orchestrate multiple containers to work together as one application
+# Defines 3 services: Go backend, PHP backend, and PostgreSQL database
+# All services communicate through a shared network
+
+
+# ----------------------------------------
+# SERVICES
+# ----------------------------------------
+# Concept: Services are individual containers that make up your application
+# Each service can be a different technology (Go, PHP, database, etc.)
+# Our needs: We have a multi-language backend architecture
 services:
+
+  # ========================================
+  # SERVICE 1: GOLANG BACKEND
+  # ========================================
+  # Purpose: RESTful API server built with Go
+  # Handles business logic and data processing
+  
   backend-go:
+    
+    # BUILD - Build Image from Dockerfile
+    # Concept: Instead of using pre-built image, build custom one from source
+    # Our needs: We have custom Go application that needs compilation
     build:
+      # context - Build Context Path
+      # Concept: Directory containing source code and Dockerfile
+      # Our needs: All Go source files are in backend-go folder
       context: ./backend-go
+      # - Relative path from docker-compose.yml location
+      # - Docker can access all files in this directory
+      
+      # dockerfile - Dockerfile Name
+      # Concept: Specifies which Dockerfile to use for building
+      # Our needs: Reference our custom Dockerfile with lowercase name
       dockerfile: dockerfile
+      # - Usually "Dockerfile" (capital D) but we're using "dockerfile"
+      # - Contains all build instructions (FROM, RUN, COPY, etc.)
+    
+    # image - Image Name & Tag
+    # Concept: Name to assign to the built image for reference
+    # Our needs: Tag our Go backend image for version control
     image: backend-go:latest
+    # - backend-go = Image name
+    # - latest = Version tag (or use v1.0, staging, etc.)
+    # - Used for docker image management
+    
+    # ports - Port Mapping
+    # Concept: Maps host port to container port (HOST:CONTAINER)
+    # Syntax: "host_port:container_port"
+    # Our needs: Access Go server from outside Docker network
     ports:
-      -"8000:8000"
+      - "8000:8000"
+      # - 8000 (left) = Port on your computer (localhost:8000)
+      # - 8000 (right) = Port inside container where Go app listens
+      # - Allows browser/client to reach: http://localhost:8000
+    
+    # networks - Network Membership
+    # Concept: Connects service to virtual network for inter-container communication
+    # Our needs: All services must communicate (Go ↔ PHP ↔ Database)
     networks:
       - app-network
+      # - Joins the "app-network" bridge network
+      # - Services on same network can communicate using service names
+      # - Example: Go can connect to database using "database:5432"
 
 
-
-
-
+  # ========================================
+  # SERVICE 2: PHP BACKEND
+  # ========================================
+  # Purpose: Additional backend service (possibly for legacy code or specific features)
+  # Runs alongside Go backend
+  
   backend-php:
+    
+    # BUILD - Build PHP Image
+    # Concept: Same as backend-go, builds from Dockerfile
+    # Our needs: Custom PHP application with specific dependencies
     build: 
       context: ./backend-php
+      # - Path to PHP source code directory
+      
       dockerfile: dockerfile
+      # - Uses dockerfile in backend-php folder
+    
+    # image - PHP Image Tag
     image: backend-php:latest
+    # - Names the built PHP image
+    
+    # ports - PHP Port Mapping
+    # Concept: Expose PHP service on different port than Go
+    # Our needs: Run both backends simultaneously without port conflicts
     ports:
-      -"9000:9000"
+      - "9000:9000"
+      # - 9000 (left) = Accessible at localhost:9000
+      # - 9000 (right) = PHP-FPM typically runs on 9000
+      # - Prevents collision with Go's port 8000
+    
+    # networks - Connect to Shared Network
     networks:
       - app-network
+      # - Same network as backend-go and database
+      # - PHP can talk to database at "database:5432"
 
 
-
-
+  # ========================================
+  # SERVICE 3: POSTGRESQL DATABASE
+  # ========================================
+  # Purpose: Persistent data storage for both backends
+  # Stores user data, session info, application state
+  
   database:
-    image: postgres:18
+    
+    # image - Pre-built Database Image
+    # Concept: Use official PostgreSQL image (no custom Dockerfile needed)
+    # Our needs: Standard PostgreSQL server, no customization required
+    image: postgres:15-alpine
+    # - postgres = Official PostgreSQL image from Docker Hub
+    # - 15 = PostgreSQL version 15
+    # - alpine = Lightweight Linux base (~80MB vs ~300MB)
+    # - No "build" section because we're not building custom code
+    
+    # restart - Restart Policy
+    # Concept: Defines when container should auto-restart
+    # Our needs: Database should always be running, critical service
     restart: unless-stopped
+    # - unless-stopped = Restart on failure, but not if manually stopped
+    # - Other options: "no", "always", "on-failure"
+    # - Ensures database comes back up after crashes or server reboots
+    
+    # user - Container User
+    # Concept: Which Linux user runs processes inside container
+    # Our needs: Run as 'postgres' user for security and permissions
     user: postgres
+    # - postgres = Standard PostgreSQL user
+    # - Avoids running as root (security best practice)
+    # - Ensures correct file ownership for database files
+    
+    # ports - Database Port Mapping
+    # Concept: Expose PostgreSQL to host machine
+    # Our needs: Allow direct database access for debugging, migrations, GUI tools
     ports:
-      -"5432:5432"
+      - "5432:5432"
+      # - 5432 = Standard PostgreSQL port (both host and container)
+      # - Allows connection from host: psql -h localhost -p 5432
+      # - Also allows pgAdmin, DBeaver, etc. to connect
+      # - WARNING: In production, often don't expose database port externally
+    
+    # environment - Environment Variables
+    # Concept: Configuration passed to container at runtime
+    # Our needs: Set database name, user credentials
     environment:
+      # POSTGRES_DB - Database Name
+      # Concept: Name of the default database to create
+      # Our needs: Application-specific database
       - POSTGRES_DB=terminalwebsite
+      # - Creates database named "terminalwebsite"
+      # - Used in connection strings: postgres://user@host/terminalwebsite
+      
+      # POSTGRES_USER - Database Username
+      # Concept: Superuser account for database administration
+      # Our needs: Admin account for our application
       - POSTGRES_USER=nazarnagi
+      # - Creates user "nazarnagi" with full privileges
+      # - Used for database connections from Go/PHP
+      
+      # POSTGRES_PASSWORD - Database Password
+      # Concept: Password for the POSTGRES_USER
+      # Our needs: Secure database access
       - POSTGRES_PASSWORD=admisn0617*
+      # - WARNING: Storing passwords in docker-compose.yml is insecure!
+      # - Better: Use .env file or Docker secrets
+      # - TODO: Move to environment variable: ${DB_PASSWORD}
+    
+    # volumes - Persistent Storage
+    # Concept: Maps Docker volume to container directory for data persistence
+    # Our needs: Database data must survive container restarts/deletions
     volumes:
-      -postgres-data:/var/lib/postgresql
+      - postgres-data:/var/lib/postgresql/data
+      # - postgres-data = Named volume (defined below)
+      # - /var/lib/postgresql/data = Where PostgreSQL stores all data
+      # - Without this, all data lost when container stops!
+      # - Volume persists even if you "docker-compose down"
+    
+    # networks - Database Network
     networks:
       - app-network
+      # - Accessible to backend-go and backend-php
+      # - Services connect using hostname "database"
+      # - Example connection: postgres://nazarnagi:password@database:5432/terminalwebsite
+    
+    # healthcheck - Container Health Monitoring
+    # Concept: Periodic checks to verify service is running correctly
+    # Our needs: Ensure database is ready before backends try to connect
     healthcheck:
+      # test - Health Check Command
+      # Concept: Command that returns 0 (success) if healthy
+      # Our needs: Use PostgreSQL's built-in readiness check
       test: ["CMD", "pg_isready"]
+      # - pg_isready = PostgreSQL utility that checks if server accepts connections
+      # - Returns 0 if database is ready, non-zero otherwise
+      # - CMD format runs command without shell
+      
+      # interval - Check Frequency
+      # Concept: How often to run health check
       interval: 10s
+      # - Checks every 10 seconds
+      # - Balance: Too frequent = wasted resources, Too infrequent = slow failure detection
+      
+      # timeout - Check Timeout
+      # Concept: Max time to wait for health check to complete
       timeout: 5s
+      # - If pg_isready doesn't respond in 5s, mark as failed
+      
+      # retries - Failure Threshold
+      # Concept: How many consecutive failures before marking unhealthy
       retries: 5
+      # - Must fail 5 times in a row to be marked unhealthy
+      # - Prevents false positives from temporary issues
+      
+      # start_period - Grace Period
+      # Concept: Time to allow for initial startup before counting failures
+      # Our needs: Database initialization takes time
       start_period: 30s
+      # - Don't count failures in first 30 seconds
+      # - Allows time for PostgreSQL to initialize data directory
 
 
+# ========================================
+# VOLUMES
+# ========================================
+# Concept: Named storage volumes that persist data outside containers
+# Our needs: Database data must survive container lifecycle (stop, restart, delete)
 volumes:
+  
+  # postgres-data - Database Storage Volume
+  # Concept: Docker-managed storage location on host machine
+  # Our needs: Persistent storage for PostgreSQL database files
   postgres-data:
+    # - No configuration needed (uses defaults)
+    # - Docker creates volume in: /var/lib/docker/volumes/postgres-data
+    # - Data persists even after "docker-compose down"
+    # - Only deleted with "docker-compose down -v" or "docker volume rm"
+    # - Shared between container restarts and rebuilds
 
+
+# ========================================
+# NETWORKS
+# ========================================
+# Concept: Virtual networks that connect containers
+# Our needs: Private network for service-to-service communication
 networks:
+  
+  # app-network - Application Network
+  # Concept: Isolated network for all application services
+  # Our needs: Secure communication between Go, PHP, and database
   app-network:
-    driver: bridge 
+    # driver - Network Driver Type
+    # Concept: Defines how network operates
+    driver: bridge
+    # - bridge = Default Docker network type
+    # - Creates virtual bridge on host machine
+    # - Containers can communicate using service names as hostnames
+    # - Isolated from external networks (unless ports are exposed)
+    # - DNS built-in: "database" resolves to database container's IP
+    # - More secure than host networking 
