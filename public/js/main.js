@@ -3,6 +3,73 @@ const allRightsReserved = document.getElementById("rightsSection");
 const d = new Date();
 allRightsReserved.innerHTML = `&copy; ${d.getFullYear()} NazarNagi. All Rights Reserved.`;
 
+// Helper to calculate distance in meters (Haversine formula)
+function getPrecisionDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371e3; // metres
+    const φ1 = lat1 * Math.PI/180;
+    const φ2 = lat2 * Math.PI/180;
+    const Δφ = (lat2-lat1) * Math.PI/180;
+    const Δλ = (lon2-lon1) * Math.PI/180;
+
+    const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
+              Math.cos(φ1) * Math.cos(φ2) *
+              Math.sin(Δλ/2) * Math.sin(Δλ/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+    return R * c;
+}
+
+// Check location - Geolocation validation
+function checkLocation(onSuccess, onError, displayElement){
+    const target = { lat: 20.2795, lng: 41.6511 };
+    const maxRadiusMeter = 5000;
+    
+    if(!navigator.geolocation){
+        const errorMsg = "Geolocation not supported by your browser";
+        if (displayElement) {
+            displayElement.innerHTML += `<pre style="color:red;">${errorMsg}</pre>`;
+        } else {
+            alert(errorMsg);
+        }
+        if (onError) onError(errorMsg);
+        return;
+    }
+    
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            const userLat = position.coords.latitude;
+            const userLng = position.coords.longitude;
+            const distance = getPrecisionDistance(userLat, userLng, target.lat, target.lng);
+
+            if (distance > maxRadiusMeter) {
+                const errorMsg = `Access Denied: You are ${Math.round(distance)}m away from the required location (max: ${maxRadiusMeter}m)`;
+                if (displayElement) {
+                    displayElement.innerHTML += `<pre style="color:red;">${errorMsg}</pre>`;
+                } else {
+                    document.body.innerHTML = `<h1>${errorMsg}</h1>`;
+                }
+                if (onError) onError(errorMsg);
+            } else {
+                const successMsg = "Location verified! Access granted.";
+                if (displayElement) {
+                    displayElement.innerHTML += `<pre style="color:green;">${successMsg}</pre>`;
+                }
+                console.log(successMsg);
+                if (onSuccess) onSuccess();
+            }
+        },
+        (error) => {
+            const errorMsg = "Location access denied. Please enable location permissions.";
+            if (displayElement) {
+                displayElement.innerHTML += `<pre style="color:red;">${errorMsg}</pre>`;
+            } else {
+                alert(errorMsg);
+            }
+            if (onError) onError(errorMsg);
+        }
+    );
+}
+
 // Brightness bar
 $(document).ready(function () {
   // Load saved mode from localStorage

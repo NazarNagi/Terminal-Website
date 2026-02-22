@@ -1,4 +1,5 @@
 $(document).ready(function() {
+    
     const banner = `
 
                             ██╗    ██╗███████╗██╗      ██████╗ ██████╗ ███╗   ███╗███████╗       ████████╗██╗  ██╗██╗███████╗    ██╗███████╗                                 
@@ -153,6 +154,25 @@ if(event.key === 'Enter'){
         
             break;
 
+        case 'login':
+            display.innerHTML += `<div class="command-line"><span style="color: #0f0;">$nazar@terminal:~$</span> ${textArea.value}</div>`;
+            display.innerHTML += '<pre style="color:yellow;">Checking your location...</pre>';
+            
+            // Check location before opening login page
+            checkLocation(
+                // onSuccess callback
+                function() {
+                    window.open('login.html', '_blank');
+                },
+                // onError callback
+                function(error) {
+                    display.innerHTML += '<pre style="color:red;">Login failed.</pre>';
+                },
+                // display element for messages
+                display
+            );
+            break; 
+            
         case '':
             // Empty command, do nothing
             break;
