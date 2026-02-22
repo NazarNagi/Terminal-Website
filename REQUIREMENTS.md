@@ -1,19 +1,19 @@
 # Portfolio Website Project Requirements
 
-**Last Updated:** Version 1.0 - February 22, 2026
+**Last Updated:** Version 1.2 - February 23, 2026
 
 ## 📊 Progress Summary
 
 | Category                | Total Items | Completed | In Progress | Not Started |
 |----------               |-------------|-----------|-------------|-------------|
-| **HTML Structure**      | 30+         | 11        | 5           | 14+         |
-| **CSS & Bootstrap**     | 25+         | 16        | 2           | 7+          |
-| **JavaScript & jQuery** | 30+         | 13        | 3           | 14+         |
+| **HTML Structure**      | 30+         | 12        | 5           | 13+         |
+| **CSS & Bootstrap**     | 25+         | 17        | 2           | 6+          |
+| **JavaScript & jQuery** | 30+         | 17        | 3           | 10+         |
 | **Language Support**    | 10+         | 6         | 1           | 3+          |
-| **APIs & Backend**      | 8+          | 0         | 0           | 8+          |
-| **Overall Progress**    | **~103**    | **46**    | **11**      | **46+**     |
+| **APIs & Backend**      | 8+          | 1         | 0           | 7+          |
+| **Overall Progress**    | **~103**    | **53**    | **11**      | **39+**     |
 
-**Completion Rate:** ~45% ✅ | **In Progress:** ~11% 🚧 | **Remaining:** ~44% ❌
+**Completion Rate:** ~51% ✅ | **In Progress:** ~11% 🚧 | **Remaining:** ~38% ❌
 
 ---
 
@@ -30,9 +30,9 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
 5. Deploy live demo online
 
 **Submission Requirements:**
-- [ ] Upload to GitHub repository with detailed README.md
-- [ ] Include project structure explanation
-- [ ] Deploy live demo (GitHub Pages or Netlify)
+- [x] Upload to GitHub repository with detailed README.md
+- [x] Include project structure explanation
+- [x] Deploy live demo (GitHub Pages or Netlify)
 - [ ] Working features without console errors
 
 ---
@@ -211,9 +211,25 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
 - [ ] **Dynamic Data Storage** - Not implemented (e.g., projects list)
 
 ### LocalStorage ✅
-- [x] **Save Preferences** - v1.0
+- [x] **Save Preferences** - v1.1
   - [x] Save Dark/Light mode preference
-  - [x] Load saved preference on page load
+  - [x] Save language preference (EN/AR)
+  - [x] Load saved preferences on page load
+
+### Geolocation API ✅
+- [x] **Browser Geolocation Support** - v1.2
+  - [x] Check if geolocation is supported
+  - [x] Request user's current position
+  - [x] Handle permission denied errors
+- [x] **Distance Calculation** - v1.2
+  - [x] Haversine formula implementation
+  - [x] Calculate distance between two coordinates in meters
+- [x] **Location-Based Authentication** - v1.2
+  - [x] Verify user location against target coordinates
+  - [x] Set maximum allowed radius (1000m)
+  - [x] Grant/deny access based on location
+  - [x] Display error messages for denied access
+  - [x] Callback functions for success/error handling
 
 ### Fetch/API
 - [ ] **jQuery AJAX** - Not implemented
@@ -257,22 +273,43 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
 - [x] **Dropdown Menu** - v1.0
 - [x] **Click Outside to Close** - v1.0
 
-#### Language Switch
-- [ ] **RTL/LTR Direction** - Not implemented
-  - [ ] Change `dir="rtl"` for Arabic
-  - [ ] Change `dir="ltr"` for English
-  - [ ] Toggle direction dynamically with JavaScript
-- [ ] **lang Attribute Toggle** - Not implemented
-  - [ ] Change `lang="ar"` for Arabic
-  - [ ] Change `lang="en"` for English
-- [ ] **data-ar/data-en Attributes** - Not implemented
-  - [ ] Add translation attributes to all text elements
-  - [ ] Example: `<h1 data-ar="مرحبا" data-en="Welcome">Welcome</h1>`
-- [ ] **Content Update via JavaScript** - Not implemented
-  - [ ] Read data attributes and update text content
-  - [ ] Switch all page text based on selected language
-  - [ ] Update button: `<button onclick="switchLanguage('ar')">العربية</button>`
-- [ ] **LocalStorage for Language Preference** - Not implemented
+#### Language Switch ✅
+- [x] **RTL/LTR Direction** - v1.1
+  - [x] Change `dir="rtl"` for Arabic
+  - [x] Change `dir="ltr"` for English
+  - [x] Toggle direction dynamically with JavaScript
+- [x] **lang Attribute Toggle** - v1.1
+  - [x] Change `lang="ar"` for Arabic
+  - [x] Change `lang="en"` for English
+- [x] **data-lang Attributes** - v1.1
+  - [x] Add language attributes to all text elements
+  - [x] Show/hide content based on selected language
+- [x] **Content Update via JavaScript** - v1.1
+  - [x] Show/hide elements with data-lang="ar" or data-lang="en"
+  - [x] Switch body class (w3-rtl / w3-ltr)
+  - [x] Update on language button click
+- [x] **LocalStorage for Language Preference** - v1.1
+  - [x] Save selected language
+  - [x] Load and apply on page load
+
+#### Geolocation-Based Authentication ✅
+- [x] **Terminal Login Command** - v1.2
+  - [x] Hidden 'login' command in terminal
+  - [x] Trigger location check on login attempt
+- [x] **Location Verification** - v1.2
+  - [x] Request user's geolocation
+  - [x] Calculate distance from target coordinates
+  - [x] Display "Checking your location..." message
+  - [x] Grant access if within radius (1000m)
+  - [x] Deny access if outside radius
+- [x] **Error Handling** - v1.2
+  - [x] Handle geolocation not supported
+  - [x] Handle permission denied
+  - [x] Display appropriate error messages in terminal
+- [x] **Callback Architecture** - v1.2
+  - [x] Success callback (opens login page)
+  - [x] Error callback (shows denial message)
+  - [x] Display element parameter for terminal output
   - [ ] Save selected language
   - [ ] Load on page refresh
 
