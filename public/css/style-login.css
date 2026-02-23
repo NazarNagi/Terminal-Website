@@ -1,0 +1,177 @@
+/* ==========================================
+   GLOBAL VARIABLES
+   ========================================== */
+:root {
+  --color-primary: #09637e; /* Dark teal - Use for: header background, main text, footer background */
+  --color-secondary: #088395; /* Medium teal - Use for: navigation, buttons, links, section headings */
+  --color-accent: #7ab2b2; /* Light teal - Use for: hover states, highlights, borders, active states */
+  --color-background: #ebf4f6; /* Light bg - Use for: body background, section backgrounds, cards */
+}
+
+/* ==========================================
+   GLOBAL RESET & STYLES
+   ========================================== */
+* {
+  scroll-behavior: smooth;
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* ==========================================
+   HTML & BODY
+   ========================================== */
+html {
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: 'Courier New', Courier, monospace; /* Gives a retro tech/typewriter vibe */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+    background-size: 20px 20px; /* Creates a subtle comic-book halftone effect */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-attachment: fixed;
+}
+
+
+/*Login page Css*/
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+main .card-container{
+  width: 100%;
+  max-width: 400px;
+  min-height: 400px;
+  border: 3px solid var(--color-primary);
+  margin: 15px;
+  box-shadow: 6px 6px 0px var(--color-primary);
+  background-color: var(--color-background);
+  padding: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+main .card-container:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px var(--color-primary);
+}
+
+.card-header{
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-bottom: 3px solid var(--color-secondary);
+}
+
+.sign-in-card-form{
+  padding: 30px 40px;
+}
+
+.sign-in-card-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sign-in-card-form input[type="text"],
+.sign-in-card-form input[type="password"] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--color-primary);
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sign-in-card-form input[type="text"]:focus,
+.sign-in-card-form input[type="password"]:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 3px 3px 0px var(--color-accent);
+}
+
+.sign-in-card-form input[type="text"]::placeholder,
+.sign-in-card-form input[type="password"]::placeholder {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.sign-in-card-form input[type="submit"] {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--color-secondary);
+  color: var(--color-background);
+  border: 3px solid var(--color-primary);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--color-primary);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.sign-in-card-form input[type="submit"]:hover {
+  background-color: var(--color-primary);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-primary);
+}
+
+.sign-in-card-form input[type="submit"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--color-primary);
+}
+
+.intro-card{
+  padding: 20px 40px 30px;
+  text-align: center;
+  color: var(--color-primary);
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  main .card-container {
+    margin: 10px;
+    max-width: 100%;
+  }
+  
+  .sign-in-card-form {
+    padding: 20px 25px;
+  }
+  
+  .card-header {
+    font-size: 20px;
+    padding: 15px;
+  }
+  
+  .intro-card {
+    padding: 15px 25px 20px;
+  }
+}

@@ -21,7 +21,7 @@ function getPrecisionDistance(lat1, lon1, lat2, lon2) {
 
 // Check location - Geolocation validation
 function checkLocation(onSuccess, onError, displayElement){
-    const target = { lat: 20.2795, lng: 41.6511 };
+    const target = { lat: 20.23652, lng: 41.63385 };
     const maxRadiusMeter = 5000;
     
     if(!navigator.geolocation){
