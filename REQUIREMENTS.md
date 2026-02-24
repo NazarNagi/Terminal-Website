@@ -93,14 +93,17 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
 #### Footer
 - [x] **Footer Structure** - v1.0
 - [x] **Copyright Text** - v1.0 (Dynamic year via JavaScript)
-- [ ] **Social Media Links** - Container exists, links not implemented
-- [ ] **Social Media Icons** - Not implemented
+- [x] **Social Media Links** - v1.3 (GitHub, LinkedIn, Twitter, Instagram with icons)
+- [x] **Social Media Icons** - v1.3 (Font Awesome icons with hover effects)
+- [x] **Contact Information** - v1.3 (Email section in footer)
+- [x] **Tech Stack Display** - v1.3 (Tools/languages used)
+- [x] **Back to Top Button** - v1.3 (Fixed position, smooth scroll)
+- [x] **Bilingual Footer** - v1.3 (English and Arabic text)
 
 ### Additional Elements
-- [x] **Map Integration** - v1.0 (Leaflet + OpenStreetMap with location marker)
-- [ ] **iframe for Map/Calendar** - Partial (could use Google Maps iframe or calendar embed)
-- [ ] **Video Element** - Not implemented (optional intro video)
-- [ ] **Audio Element** - Not implemented (optional background music/sounds)
+- [x] **Map Integration** - v1.3 (Leaflet + OpenStreetMap with location marker, responsive square layout)
+- [x] **Map Layout** - v1.3 (Square map with 2-column grid, content beside map)
+- [x] **Map Content Area** - v1.3 (Location info, university details, collaboration message)
 
 ### Accessibility
 - [x] **lang Attribute** - v1.0 (set to "en")
@@ -139,7 +142,10 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
 - [x] **Flexbox** - v1.0
   - [x] Header layout (d-flex, justify-content-between, align-items-center)
   - [x] Branding section (flex with wrap)
-- [x] **Grid Layout** - v1.0 (Bootstrap grid ready)
+- [x] **Grid Layout** - v1.3
+  - [x] Bootstrap grid ready
+  - [x] Social media grid layout
+  - [x] Map and content grid layout (2-column, responsive)
 
 #### Responsive Design
 - [x] **Mobile-First Approach** - v1.0
@@ -168,8 +174,8 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
 #### Typography & Icons
 - [x] **Custom Fonts** - v1.0 (Courier New, Courier, monospace)
 - [ ] **Google Fonts** - Not implemented
-- [ ] **Font Awesome Icons** - Not implemented
-- [ ] **Cairo Font for Arabic** - Not implemented (no Arabic yet)
+- [x] **Font Awesome Icons** - v1.3 (Social media icons in footer)
+- [ ] **Cairo Font for Arabic** - Not implemented (no Arabic font yet)
 - [x] **SVG Icons** - v1.0 (Light/Dark mode icons)
 
 ### Dark/Light Mode ✅
@@ -195,9 +201,11 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
   - [x] Brightness toggle button
   - [x] Mode selection buttons
   - [x] Document click (close dropdown)
+  - [x] Back to top button click
 - [ ] **Submit Events** - Not implemented (no form yet)
-- [ ] **Scroll Events** - Not implemented
+- [x] **Scroll Events** - v1.3
   - [x] Sticky navbar (CSS only, not JS)
+  - [x] Back to top button visibility on scroll
   - [ ] Fade-in on scroll
 
 ### Loops & Conditions

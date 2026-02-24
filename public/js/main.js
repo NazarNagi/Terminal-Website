@@ -163,3 +163,20 @@ L.marker([20.1736007, 41.6330123])
   .addTo(map)
   .bindPopup("Al Baha University, Engineering Department.")
   .openPopup();
+// Back to Top Button Functionality
+const backToTopBtn = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  if (window.pageYOffset > 300) {
+    backToTopBtn.classList.add("show");
+  } else {
+    backToTopBtn.classList.remove("show");
+  }
+});
+
+backToTopBtn.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
