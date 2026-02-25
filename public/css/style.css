@@ -199,7 +199,7 @@ body.dark-mode {
 }
 
 .section-projects {
-  background-color: var(--color-background);
+  background-color: var(--color-background) !important;
   background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
   background-size: 20px 20px;
 }
@@ -217,7 +217,7 @@ body.dark-mode {
 }
 
 .section-map {
-  background-color: white;
+  background-color: var(--color-background);
   background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
   background-size: 20px 20px;
 }
@@ -690,7 +690,7 @@ section p {
 }
 
 footer {
-  background-color: var(--color-background);
+  background-color: white;
   background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
   background-size: 20px 20px;
   color: var(--color-primary);
@@ -785,10 +785,11 @@ footer p {
 
 .section-projects,
 .section-contact {
-  background-color: var(--color-background);
+background-color: white;
   background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
   background-size: 20px 20px;
 }
+
 
 .social-links {
   display: grid;
@@ -852,6 +853,7 @@ social-links ul li {
 .footer-contact {
   font-size: 14px;
   line-height: 1.6;
+  
 }
 
 .footer-contact a {
@@ -909,7 +911,7 @@ social-links ul li {
   margin: 0;
   background-color: var(--color-background);
   background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-size: 20px 20px;;
 }
 
 .section-tools-used h2 {
