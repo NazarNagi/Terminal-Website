@@ -70,6 +70,76 @@ function checkLocation(onSuccess, onError, displayElement){
     );
 }
 
+// Technology Usage Chart
+function createTechnologyChart() {
+  const ctx = document.getElementById('myChart');
+  if (!ctx) return; // Exit if chart element doesn't exist
+
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: [
+        'JavaScript (ES6+)',
+        'HTML5',
+        'CSS3 & Responsive',
+        'Bootstrap 5',
+        'jQuery',
+        'Leaflet.js (Maps)',
+        'Docker & DevOps',
+        'Font Awesome Icons',
+        'Git & Version Control'
+      ],
+      datasets: [{
+        label: 'Technology Usage %',
+        data: [28, 18, 15, 12, 10, 6, 5, 3, 3],
+        backgroundColor: [
+          '#F7DF1E', // JavaScript - Yellow
+          '#E34C26', // HTML5 - Orange-Red
+          '#2965F1', // CSS3 - Blue
+          '#7952B3', // Bootstrap - Purple
+          '#0868AC', // jQuery - Blue
+          '#199900', // Leaflet - Green
+          '#2496ED', // Docker - Light Blue
+          '#228AE6', // Font Awesome - Blue
+          '#F1502F'  // Git - Red-Orange
+        ],
+        borderColor: '#ffffff',
+        borderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            font: {
+              size: 14,
+              family: '\"Courier New\", Courier, monospace'
+            },
+            color: '#09637E',
+            padding: 15
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.label + ': ' + context.parsed + '%';
+            }
+          },
+          font: {
+            size: 12
+          },
+          backgroundColor: 'rgba(9, 99, 126, 0.8)',
+          titleColor: '#fff',
+          bodyColor: '#fff'
+        }
+      }
+    }
+  });
+}
+
 // 
 $(document).ready(function () {
   // Load saved mode from localStorage
@@ -80,6 +150,9 @@ $(document).ready(function () {
   // Load language preference
   const savedLang = localStorage.getItem("lang") || "en";
   switchLanguage(savedLang);
+  
+  // Create Technology Chart
+  createTechnologyChart();
 
   // Toggle dropdown list
   $("#brightnessToggle").click(function (e) {
@@ -234,3 +307,36 @@ function renderProjects(){
   });
 }
 
+
+
+
+/*
+
+const xValues = [];
+const yValues = [];
+const barColors = [
+    "#b91d47",
+  "#00aba9",
+  "#2b5797",
+  "#e8c3b9",
+  "#1e7145"
+];
+
+new Chart("myChart",{
+  type: "pie",
+  data:{
+    lables: xValues,
+    dataset: [{
+      backgroundColor: barColors,
+      data: yValues
+    }]
+  },
+  options :{
+    title:{
+      display: true,
+      text: "Tools and technologies used to build this proejct"
+    }
+  }
+});
+
+*/

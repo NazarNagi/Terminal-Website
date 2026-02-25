@@ -902,3 +902,66 @@ social-links ul li {
   font-size: 12px;
   opacity: 0.7;
 }
+/* Technology Tools Section */
+.section-tools-used {
+  width: 1000vh;
+  padding: 40px 20px;
+  margin: 0;
+  background-color: var(--color-background);
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.section-tools-used h2 {
+  color: var(--color-primary);
+  font-weight: bold;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+}
+
+.tools {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+#myChart {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Chart styling for dark mode */
+body.dark-mode .section-tools-used {
+  background-color: #0d1b2a;
+}
+
+body.dark-mode .section-tools-used h2 {
+  color: #a8d5d5;
+}
+
+/* Responsive chart */
+@media (max-width: 768px) {
+  .section-tools-used {
+    width: 1000vh !important;
+    padding: 30px 15px;
+  }
+
+  .section-tools-used h2 {
+    font-size: 1.8rem;
+  }
+
+  #myChart {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-tools-used {
+    width: 1000vh !important;
+    padding: 20px 10px;
+  }
+
+  .section-tools-used h2 {
+    font-size: 1.5rem;
+  }
+}
