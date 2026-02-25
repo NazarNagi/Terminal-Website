@@ -70,7 +70,7 @@ function checkLocation(onSuccess, onError, displayElement){
     );
 }
 
-// Brightness bar
+// 
 $(document).ready(function () {
   // Load saved mode from localStorage
   if (localStorage.getItem("mode") === "dark-mode") {
@@ -154,6 +154,8 @@ $(document).ready(function () {
       $("#languageOptions").removeClass("show");
     }
   });
+
+  renderProjects();
 });
 
 // Map Section
@@ -180,3 +182,55 @@ backToTopBtn.addEventListener("click", () => {
     behavior: "smooth"
   });
 });
+
+
+
+// Projects Data Array
+const projects = [
+  {
+    titleEN: "NagiTerm",
+    titleAR: "ناجيترم",
+    descriptionEN: "A personal portfolio built as a terminal interface, reflecting my focus on CLI tools and efficiency.",
+    descriptionAR: "موقع تعريفي مبني بواجهة 'Terminal'، يعكس تركيزي على أدوات الكونسول والكفاءة."
+  },
+  {
+    titleEN: "Raspberry Pi Cluster",
+    titleAR: "مجموعة Raspberry Pi",
+    descriptionEN: "Local server infrastructure running Dockerized microservices on Raspberry Pi hardware.",
+    descriptionAR: "بنية تحتية لخادم محلي يشغل خدمات مصغرة باستخدام Docker على أجهزة Raspberry Pi."
+  },
+  {
+    titleEN: "AI Database LLM Integration",
+    titleAR: "دمج قاعدة البيانات مع AI",
+    descriptionEN: "Built an AI-powered system that connects your database with an LLM, allowing you to query databases in natural English. The system translates conversations into SQL queries and applies them to the database, returning results intelligently. Developed as part of the Microsoft Azure competition at the Google Student Club in our university.",
+    descriptionAR: "بنيت نظام قوي يربط قاعدة البيانات الخاصة بك مع LLM ذكي..."
+  },
+  {
+    titleEN: "Wujha Trip - Tourism Software",
+    titleAR: "وجهة ترب - برمجيات السياحة",
+    descriptionEN: "A complete, full-featured tourism software application developed during my software engineering course. Wujha Trip is a comprehensive web application that offers all services to tourists and provides online tourism mentoring. It serves as a complete platform for travel planning, booking, and expert guidance.",
+    descriptionAR: "تطبيق برمجيات سياحية شامل وكامل الميزات تم تطويره خلال مقرري..."
+  }
+];
+
+function renderProjects(){
+  const projectsGrid = document.querySelector('.projects-grid');
+  projectsGrid.innerHTML = '';
+
+  projects.forEach(project => {
+    const projectHTML = `
+        <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title">${project.titleEN}</h3>
+            <p data-lang="en ltr">${project.descriptionEN}</p>
+            <p data-lang="ar">${project.descriptionAR}</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    projectsGrid.insertAdjacentHTML('beforeend', projectHTML);
+  });
+}
+
