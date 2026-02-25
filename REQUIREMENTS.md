@@ -1,19 +1,32 @@
 # Portfolio Website Project Requirements
 
-**Last Updated:** Version 1.6 - February 25, 2026
+**Last Updated:** Version 1.8 - February 25, 2026
 
 ## 📊 Progress Summary
 
 | Category                | Total Items | Completed | In Progress | Not Started |
 |----------               |-------------|-----------|-------------|-------------|
-| **HTML Structure**      | 30+         | 17        | 4           | 9+          |
-| **CSS & Bootstrap**     | 25+         | 22        | 1           | 2+          |
+| **HTML Structure**      | 30+         | 18        | 3           | 9+          |
+| **CSS & Bootstrap**     | 25+         | 23        | 1           | 1+          |
 | **JavaScript & jQuery** | 30+         | 25        | 0           | 5+          |
 | **Language Support**    | 10+         | 8         | 1           | 1+          |
 | **APIs & Backend**      | 8+          | 2         | 0           | 6+          |
-| **Overall Progress**    | **~103**    | **74**    | **6**       | **23+**     |
+| **Overall Progress**    | **~103**    | **76**    | **5**       | **22+**     |
 
-**Completion Rate:** ~72% ✅ | **In Progress:** ~6% 🚧 | **Remaining:** ~22% ❌
+**Completion Rate:** ~74% ✅ | **In Progress:** ~5% 🚧 | **Remaining:** ~21% ❌
+
+---
+
+## 📝 Version 1.8 Updates
+
+**v1.8 - Style Refinements** (Commit b1733dd)
+- [x] Enhanced section background colors with improved consistency
+- [x] Increased technology chart width from 600px to 800px for better visibility
+- [x] Fixed .section-projects background with !important flag for dark mode compatibility
+- [x] Adjusted .section-map and footer background colors for visual harmony
+- [x] Improved overall color scheme consistency throughout sections
+- **Files Modified:** main.html, style.css
+- **Status:** ✅ Committed and pushed to origin/main
 
 ---
 
@@ -483,20 +496,36 @@ This is a co-op training project with a 7-day deadline to practice HTML, CSS, Ja
 
 ## Implementation Summary
 
-### ✅ Completed (Version 1.6 - Latest)
-1. **Dynamic Projects Array** - v1.6
+### ✅ Completed (Version 1.8 - Latest)
+1. **Interactive Technology Usage Chart** - v1.8
+   - Chart.js v3.9.1 doughnut chart visualization
+   - 9 core technologies displayed with color-coded segments
+   - Technology breakdown: JavaScript (28%), HTML5 (18%), CSS3 (15%), Bootstrap (12%), jQuery (10%), Leaflet (6%), Docker (5%), FontAwesome (3%), Git (3%)
+   - Responsive design: 800px width on desktop, 100% on mobile
+   - Dark mode hover support for accessibility
+   - Interactive tooltips showing percentages
+   - Canvas element (id="myChart") with full Chart.js configuration
+
+2. **Style Refinements & Color Consistency** - v1.8
+   - Enhanced section background colors for improved visual hierarchy
+   - .section-projects with !important flag for proper dark mode display
+   - Adjusted .section-map background for better contrast
+   - Improved footer background color consistency
+   - All background colors now harmonize with overall design
+
+3. **Dynamic Projects Array** - v1.6
    - JavaScript array with 4 project objects
    - Each project has titleEN, titleAR, descriptionEN, descriptionAR
    - renderProjects() function loops through array with forEach
    - HTML projects-grid rendered dynamically via insertAdjacentHTML
    
-2. **Projects with Content** - v1.5
+4. **Projects with Content** - v1.5
    - NagiTerm (terminal portfolio interface)
    - Raspberry Pi Cluster (Dockerized microservices)
    - AI Database LLM Integration (Microsoft Azure competition)
    - Wujha Trip (Tourism software platform)
    
-3. **Bilingual Project Content** - v1.5
+5. **Bilingual Project Content** - v1.5
    - All projects have English (EN) descriptions
    - All projects have Arabic (AR) descriptions
    - data-lang attributes for language switching
