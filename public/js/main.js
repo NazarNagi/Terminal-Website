@@ -218,7 +218,7 @@ function renderProjects(){
   projectsGrid.innerHTML = '';
 
   projects.forEach(project => {
-    const projectHTML = `
+    const projectsHTML = `
         <div class="col-md-6">
         <div class="card h-100">
           <div class="card-body">
@@ -230,7 +230,7 @@ function renderProjects(){
       </div>
     `;
 
-    projectsGrid.insertAdjacentHTML('beforeend', projectHTML);
+    projectsGrid.insertAdjacentHTML('beforeend', projectsHTML);
   });
 }
 
