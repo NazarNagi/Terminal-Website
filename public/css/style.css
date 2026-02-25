@@ -8,34 +8,43 @@
   --color-background: #ebf4f6; /* Light bg - Use for: body background, section backgrounds, cards */
 }
 
-
-
 * {
   scroll-behavior: smooth;
   font-family: "Courier New", Courier, monospace;
+  box-sizing: border-box;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 html {
   background-color: var(--color-background);
   color: var(--color-primary);
-  
   background-size: 20px 20px;
+  overflow-x: hidden;
 }
 
 body {
-    
-    color: var(--color-primary);
-    font-family: 'Courier New', Courier, monospace; /* Gives a retro tech/typewriter vibe */
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
+  color: var(--color-primary);
+  font-family:
+    "Courier New", Courier, monospace; /* Gives a retro tech/typewriter vibe */
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  width: 100%;
+  background-size: 20px 20px; /* Creates a subtle comic-book halftone effect */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-attachment: scroll;
+  overflow-x: hidden;
 
-    background-size: 20px 20px; /* Creates a subtle comic-book halftone effect */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-attachment: fixed;
+
+ 
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 
@@ -43,7 +52,6 @@ body {
 [data-lang="ar"] {
   display: none;
 }
-
 
 header {
   background-color: var(--color-background);
@@ -53,13 +61,14 @@ header {
   box-shadow: 8px 8px 0px var(--color-primary);
   margin: 15px;
   z-index: 1000;
-  width: 190vh;
-  height: 15vh;
+  width: 1000vh;
+  height: auto;
+  min-height: 100px;
   display: flex;
   justify-content: center;
 }
 
-header .container{
+header .container {
   display: flex;
   align-items: center;
   margin: 0 !important;
@@ -75,13 +84,15 @@ header .container{
 .branding #logo {
   width: 50px;
   height: 50px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1/1;
 }
 
 .branding p {
   width: 100%;
   margin: 0;
 }
-
 
 .nav-link {
   color: var(--color-primary) !important;
@@ -152,16 +163,19 @@ header .container{
   display: flex;
   align-items: center;
 }
-.section-skills .skills{
+.section-skills .skills {
   display: flex;
   justify-content: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
-.section-skills .skills > div{
+.section-skills .skills > div {
   background-color: var(--color-background);
   padding: 10px;
   border: 3px solid var(--color-primary);
   box-shadow: 6px 6px 0px var(--color-primary);
+  flex: 1 1 200px;
+  min-width: 150px;
 }
 
 body.dark-mode {
@@ -171,18 +185,46 @@ body.dark-mode {
   --color-background: #0d1b2a; /* Dark blue-teal */
 }
 
-
-.section-home{
+/* Section backgrounds - Alternating colors with dotted pattern */
+.section-home {
   background-color: var(--color-background);
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.section-about {
+  background-color: white;
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.section-projects {
+  background-color: var(--color-background);
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.section-skills {
+  background-color: white;
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.section-contact {
+  background-color: var(--color-background);
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.section-map {
+  background-color: white;
   background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 section {
   min-height: 400px;
-  width: 1000vh;
-  
-
+  width: 1000vh !important;
   
 }
 
@@ -196,7 +238,49 @@ section p {
   color: var(--color-primary);
 }
 
-.section-map .container{
+.section-about .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 40px;
+}
+
+.section-about .container .profile-picture {
+  flex-shrink: 0;
+}
+
+.section-about .container .profile-picture img {
+  border: 3px solid var(--color-primary);
+  box-shadow: 6px 6px 0px var(--color-primary);
+  width: 380px;
+  height: 380px;
+  max-width: 100%;
+  object-fit: cover; /* Maintain aspect ratio */
+  transition: transform 0.3s ease;
+}
+
+.section-about .container .profile-picture img:hover {
+  transform: scale(1.05); /* Slight zoom on hover */
+}
+
+.about-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.about-content h2 {
+  text-align: left; /* Left-align for better readability */
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+.about-content p {
+  line-height: 1.8;
+  font-size: 16px;
+  color: var(--color-primary);
+}
+.section-map .container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -249,46 +333,361 @@ section p {
   color: var(--color-accent);
 }
 
-/* Responsive Design */
+/*Extra Large*/
+@media (min-width: 1440px) {
+  /* Keep full width - no max-width constraints */
+}
+
+/* Desktop Design */
 @media (max-width: 1024px) {
+  header {
+    width: 1000vh;
+    padding: 15px;
+  }
+  
+  header .container {
+    flex-wrap: wrap;
+  }
+  
+  .branding {
+    margin-bottom: 10px;
+  }
+  
+  section {
+    width: 1000vh !important;
+    padding: 30px 20px;
+  }
+  
   .map-content-wrapper {
     grid-template-columns: 1fr;
   }
-  
+
   #map {
     height: 450px !important;
     width: 450px !important;
   }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .section-skills .skills {
+    gap: 15px;
+  }
+  
+  .card {
+    margin-bottom: 20px;
+  }
 }
 
+/*Tablet Design*/
 @media (max-width: 768px) {
+  header {
+    width: 1000vh;
+    margin: 15px;
+    padding: 15px;
+  }
+  
+  header .d-flex {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .branding {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .branding h1 {
+    font-size: 1.3rem;
+  }
+  
+  .branding p {
+    font-size: 0.8rem;
+  }
+  
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .nav-link {
+    padding: 10px 12px;
+  }
+  
+  section {
+    width: 1000vh !important;
+    padding: 30px 15px;
+  }
+  
+  section h2 {
+    font-size: 2rem;
+  }
+  
+  .container {
+    padding: 20px;
+  }
+  
+  /* About Section */
+  .section-about .container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section-about .container .profile-picture img {
+    width: 250px;
+    height: 250px;
+  }
+
+  .about-content {
+    padding: 10px;
+  }
+
+  .about-content h2 {
+    text-align: center;
+    font-size: 1.8rem;
+  }
+  
+  .about-content p {
+    font-size: 0.95rem;
+  }
+  
+  /* Projects Section */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .card {
+    margin-bottom: 15px;
+  }
+  
+  /* Skills Section */
+  .section-skills .skills {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .section-skills .skills > div {
+    width: 100%;
+    text-align: center;
+  }
+  
+  /* Contact Section */
+  .contact-form {
+    padding: 20px 15px;
+  }
+  
+  .contact-form input[type="text"],
+  .contact-form input[type="email"],
+  .contact-form textarea {
+    font-size: 13px;
+    padding: 10px;
+  }
+  
+  /* Map Section */
   #map {
     height: 350px !important;
     width: 350px !important;
   }
-  
+
   .map-content {
     padding: 15px;
   }
-  
+
   .map-content h3 {
-    font-size: 20px;
+    font-size: 1.3rem;
+  }
+
+  .map-content p {
+    font-size: 0.9rem;
   }
   
-  .map-content p {
-    font-size: 14px;
+  /* Footer */
+  footer {
+    width: 1000vh;
+    padding: 30px 15px;
+  }
+  
+  .social-links ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .social-media {
+    gap: 15px;
+  }
+  
+  .social-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
   }
 }
 
+/* Mobile Design */
 @media (max-width: 480px) {
+  header {
+    width: 1000vh;
+    margin: 5px;
+    padding: 10px;
+  }
+  
+  .branding #logo {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .branding h1 {
+    font-size: 1.1rem;
+  }
+  
+  .branding p {
+    font-size: 0.7rem;
+  }
+  
+  nav ul {
+    gap: 3px;
+  }
+  
+  .nav-link {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  
+  section {
+    width: 1000vh !important;
+    padding: 20px 10px;
+    min-height: 300px;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+  }
+  
+  section p {
+    font-size: 0.9rem;
+  }
+  
+  .container {
+    padding: 10px;
+  }
+  
+  /* About Section */
+  .section-about .container .profile-picture img {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .about-content h2 {
+    font-size: 1.4rem;
+  }
+  
+  .about-content p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  
+  /* Projects Section */
+  .card {
+    padding: 15px;
+  }
+  
+  .card h3 {
+    font-size: 1.2rem;
+  }
+  
+  .card p {
+    font-size: 0.85rem;
+  }
+  
+  /* Skills Section */
+  .section-skills .skills > div {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+  
+  /* Contact Section */
+  .contact-form {
+    padding: 15px 10px;
+  }
+  
+  .contact-form label {
+    font-size: 0.9rem;
+  }
+  
+  .contact-form input[type="text"],
+  .contact-form input[type="email"],
+  .contact-form textarea {
+    font-size: 12px;
+    padding: 8px;
+  }
+  
+  .contact-form input[type="submit"] {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  /* Map Section */
   #map {
     height: 280px !important;
     width: 280px !important;
   }
+  
+  .map-content h3 {
+    font-size: 1.1rem;
+  }
+  
+  .map-content p {
+    font-size: 0.8rem;
+  }
+  
+  /* Footer */
+  footer {
+    width: 1000vh;
+    padding: 20px 10px;
+  }
+  
+  .social-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  .footer-contact p,
+  .footer-tech p {
+    font-size: 0.75rem;
+  }
+  
+  .footer-copyright {
+    font-size: 0.7rem;
+  }
+  
+  #backToTop {
+    bottom: 20px;
+    right: 20px;
+    padding: 8px 12px;
+    font-size: 16px;
+  }
 }
 
-
-
+/* Small devices (landscape phones) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .container {
+    width: 100%;
+    padding: 15px;
+  }
+  
+  .section-about .container .profile-picture img {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 footer {
   background-color: var(--color-background);
@@ -298,94 +697,21 @@ footer {
   padding: 20px 0;
   width: 1000vh;
   margin: 0 !important;
-
 }
 
 footer p {
   margin: 0;
 }
 
-@media (max-width: 768px) {
-  header .d-flex {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  section {
-    margin: 10px;
-  }
-
-  section h2 {
-    font-size: 2rem;
-  }
+/* Main Content Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  width: 100%;
 }
 
-@media (max-width: 480px) {
-  header {
-    margin: 10px;
-    padding: 15px;
-  }
-
-  section h2 {
-    font-size: 1.5rem;
-  }
-}
-
-
-
-
-  /* Main Content Grid */
-  .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-  }
-
-  .card {
-      background-color: var(--color-background);
-      border: 4px solid var(--color-primary);
-      padding: 20px;
-      box-shadow: 8px 8px 0px var(--color-primary);
-      transition: all 0.2s ease-in-out;
-  }
-
-  .card:hover {
-      box-shadow: 12px 12px 0px var(--color-secondary);
-      transform: translate(-2px, -2px);
-  }
-
-  .card h3 {
-      border-bottom: 3px dashed var(--color-secondary);
-      padding-bottom: 10px;
-      margin-top: 0;
-  }
-
-
-
-  .section-projects{
-    border: none;
-    background: none;
-    box-shadow: none;
-    text-align: center;
-  }
-
-.section-projects h3{
-    color: var(--color-primary);
-}
-
-
-
-
-
-
-
-
-
-
-
-/*Contact form*/
-.contact-form{
-
+.card {
   background-color: var(--color-background);
   border: 4px solid var(--color-primary);
   padding: 20px;
@@ -393,60 +719,83 @@ footer p {
   transition: all 0.2s ease-in-out;
 }
 
-.contact-form form{
+.card:hover {
+  box-shadow: 12px 12px 0px var(--color-secondary);
+  transform: translate(-2px, -2px);
+}
 
+.card h3 {
+  border-bottom: 3px dashed var(--color-secondary);
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+.section-projects {
+  border: none;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+
+.section-projects h3 {
+  color: var(--color-primary);
+}
+
+/*Contact form*/
+.contact-form {
+  background-color: var(--color-background);
+  border: 4px solid var(--color-primary);
+  padding: 20px;
+  box-shadow: 8px 8px 0px var(--color-primary);
+  transition: all 0.2s ease-in-out;
 }
 
 .contact-form form input[type="text"],
 .contact-form form input[type="email"],
-.contact-form form textarea{
+.contact-form form textarea {
   width: 100%;
   padding: 12px 12px;
   border: 2px solid var(--color-primary);
   background-color: var(--color-background);
   color: var(--color-primary);
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Courier New", Courier, monospace;
   font-size: 14px;
   box-sizing: border-box;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .contact-form form input[type="text"]:focus,
 .contact-form form input[type="email"]:focus,
-.contact-form form textarea:focus{
-  outline:none;
+.contact-form form textarea:focus {
+  outline: none;
   border-color: var(--color-secondary);
   box-shadow: 3px 3px 0px var(--color-accent);
 }
 
 .contact-form form input[type="text"]::placeholder,
 .contact-form form input[type="email"]::placeholder,
-.contact-form form textarea::placeholder{
+.contact-form form textarea::placeholder {
   color: var(--color-accent);
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: 1px;
 }
 
-
-
-
 .section-projects,
-.section-contact{
-    background-color: var(--color-background);
-    background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
-    background-size: 20px 20px;
+.section-contact {
+  background-color: var(--color-background);
+  background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-
-
-.social-links{
+.social-links {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
-    gap: 20px;
+  gap: 20px;
   justify-items: center;
   align-items: center;
-
 }
 
 .social-links ul {
