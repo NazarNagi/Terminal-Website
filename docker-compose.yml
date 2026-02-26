@@ -2,7 +2,7 @@
 # DOCKER COMPOSE CONFIGURATION
 # ========================================
 # Purpose: Orchestrate multiple containers to work together as one application
-# Defines 3 services: Go backend, PHP backend, and PostgreSQL database
+# Defines 3 services: Go backend, PHP backend, and MySQL database
 # All services communicate through a shared network
 
 
@@ -11,67 +11,13 @@
 # ----------------------------------------
 # Concept: Services are individual containers that make up your application
 # Each service can be a different technology (Go, PHP, database, etc.)
-# Our needs: We have a multi-language backend architecture
+
 services:
 
   # ========================================
-  # SERVICE 1: GOLANG BACKEND
+  # SERVICE: PHP BACKEND
   # ========================================
-  # Purpose: RESTful API server built with Go
-  # Handles business logic and data processing
-  
-  backend-go:
-    
-    # BUILD - Build Image from Dockerfile
-    # Concept: Instead of using pre-built image, build custom one from source
-    # Our needs: We have custom Go application that needs compilation
-    build:
-      # context - Build Context Path
-      # Concept: Directory containing source code and Dockerfile
-      # Our needs: All Go source files are in backend-go folder
-      context: ./backend-go
-      # - Relative path from docker-compose.yml location
-      # - Docker can access all files in this directory
-      
-      # dockerfile - Dockerfile Name
-      # Concept: Specifies which Dockerfile to use for building
-      # Our needs: Reference our custom Dockerfile with lowercase name
-      dockerfile: dockerfile
-      # - Usually "Dockerfile" (capital D) but we're using "dockerfile"
-      # - Contains all build instructions (FROM, RUN, COPY, etc.)
-    
-    # image - Image Name & Tag
-    # Concept: Name to assign to the built image for reference
-    # Our needs: Tag our Go backend image for version control
-    image: backend-go:latest
-    # - backend-go = Image name
-    # - latest = Version tag (or use v1.0, staging, etc.)
-    # - Used for docker image management
-    
-    # ports - Port Mapping
-    # Concept: Maps host port to container port (HOST:CONTAINER)
-    # Syntax: "host_port:container_port"
-    # Our needs: Access Go server from outside Docker network
-    ports:
-      - "8000:8000"
-      # - 8000 (left) = Port on your computer (localhost:8000)
-      # - 8000 (right) = Port inside container where Go app listens
-      # - Allows browser/client to reach: http://localhost:8000
-    
-    # networks - Network Membership
-    # Concept: Connects service to virtual network for inter-container communication
-    # Our needs: All services must communicate (Go ↔ PHP ↔ Database)
-    networks:
-      - app-network
-      # - Joins the "app-network" bridge network
-      # - Services on same network can communicate using service names
-      # - Example: Go can connect to database using "database:5432"
-
-
-  # ========================================
-  # SERVICE 2: PHP BACKEND
-  # ========================================
-  # Purpose: Additional backend service (possibly for legacy code or specific features)
+  # Purpose: Additional backend service for Laravel/PHP applications
   # Runs alongside Go backend
   
   backend-php:
@@ -103,7 +49,15 @@ services:
     networks:
       - app-network
       # - Same network as backend-go and database
-      # - PHP can talk to database at "database:5432"
+      # - PHP can talk to database at "database:3306" (MySQL port)
+    
+    # depends_on - Service Dependencies
+    # Concept: Ensures database is started before PHP tries to connect
+    # Our needs: Prevents connection errors
+    depends_on:
+      database:
+        condition: service_healthy
+      # - Waits for database healthcheck to pass before starting PHP
 
 
   # ========================================
@@ -111,6 +65,7 @@ services:
   # ========================================
   # Purpose: Persistent data storage for both backends
   # Stores user data, session info, application state
+  # Schema: Automatically initialized from database/schema.sql on first startup
   
   database:
     
@@ -131,13 +86,14 @@ services:
     # - Ensures database comes back up after crashes or server reboots
     
     # ports - Database Port Mapping
-    # Concept: Expose PostgreSQL to host machine
+    # Concept: Expose MySQL to host machine
     # Our needs: Allow direct database access for debugging, migrations, GUI tools
     ports:
-      - "5432:5432"
-      # - 5432 = Standard PostgreSQL port (both host and container)
-      # - Allows connection from host: psql -h localhost -p 5432
-      # - Also allows pgAdmin, DBeaver, etc. to connect
+      - "3306:3306"
+      # - 3306 (left) = Port on your computer (localhost:3306)
+      # - 3306 (right) = Default MySQL port inside container
+      # - Allows connection from host: mysql -h localhost -P 3306 -u nazarnagi -p
+      # - Also allows MySQL Workbench, DBeaver, etc. to connect
       # - WARNING: In production, often don't expose database port externally
     
     # environment - Environment Variables
@@ -175,22 +131,36 @@ services:
       # - WARNING: Storing passwords in docker-compose.yml is insecure!
       # - Better: Use .env file or Docker secrets
     
-    # volumes - Persistent Storage
-    # Concept: Maps Docker volume to container directory for data persistence
-    # Our needs: Database data must survive container restarts/deletions
+    # volumes - Persistent Storage & Schema Initialization
+    # Concept: Maps Docker volumes to container directories
+    # Our needs: 
+    #   1. mysql-data: Persist database files across restarts
+    #   2. schema.sql: Automatically initialize schema on first startup
     volumes:
       - mysql-data:/var/lib/mysql
       # - mysql-data = Named volume (defined below)
       # - /var/lib/mysql = Where MySQL stores all data
       # - Without this, all data lost when container stops!
       # - Volume persists even if you "docker-compose down"
+      
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      # - ./database/schema.sql = Your schema file on host
+      # - /docker-entrypoint-initdb.d/ = Special MySQL startup directory
+      # - 01-schema.sql = Run first (numbers determine execution order)
+      # - MySQL automatically executes all .sql files in initdb.d on first startup
+      # - Creates all tables from schema.sql automatically!
+      # - Only runs on FIRST startup, not on restarts
+      # - To re-initialize: docker volume rm mysql-data && docker-compose up
     
     # networks - Database Network
     networks:
       - app-network
       # - Accessible to backend-go and backend-php
       # - Services connect using hostname "database"
-      # - Example connection: postgres://nazarnagi:password@database:5432/terminalwebsite
+      # - Example connection strings:
+      #   Go:   mysql://nazarnagi:admisn0617*@database:3306/terminalwebsite
+      #   PHP:  mysql://nazarnagi:admisn0617*@database:3306/terminalwebsite
+      #   Laravel: DB_HOST=database DB_PORT=3306
     
     # healthcheck - Container Health Monitoring
     # Concept: Periodic checks to verify service is running correctly
@@ -266,4 +236,4 @@ networks:
     # - Containers can communicate using service names as hostnames
     # - Isolated from external networks (unless ports are exposed)
     # - DNS built-in: "database" resolves to database container's IP
-    # - More secure than host networking 
+    # - More secure than host networking       # - MySQL connection: database:3306
