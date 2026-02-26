@@ -142,6 +142,8 @@ function createTechnologyChart() {
 
 // 
 $(document).ready(function () {
+
+  renderProjects();
   // Load saved mode from localStorage
   if (localStorage.getItem("mode") === "dark-mode") {
     $("body").addClass("dark-mode");
@@ -228,7 +230,48 @@ $(document).ready(function () {
     }
   });
 
-  renderProjects();
+// Contact Form Submission Handler
+$(document).ready(function () {
+  const contactForm = document.getElementById('contactForm');
+  
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = {
+        firstName: document.getElementById('fname').value,
+        lastName: document.getElementById('lname').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('msg').value
+      };
+      
+      // Send AJAX request to API endpoint
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          alert('✓ Message sent successfully! Thank you for contacting me.');
+          contactForm.reset();
+        } else {
+          alert('✗ Error: ' + data.message);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('✗ An error occurred. Please try again later.');
+      });
+    });
+  }
+});
 });
 
 // Map Section
@@ -263,26 +306,34 @@ const projects = [
   {
     titleEN: "NagiTerm",
     titleAR: "ناجيترم",
-    descriptionEN: "A personal portfolio built as a terminal interface, reflecting my focus on CLI tools and efficiency.",
-    descriptionAR: "موقع تعريفي مبني بواجهة 'Terminal'، يعكس تركيزي على أدوات الكونسول والكفاءة."
+    descriptionEN: "A personal portfolio built as a terminal interface, reflecting my focus on CLI tools and efficiency. Features dark mode, language switching, and geolocation-based authentication.",
+    descriptionAR: "موقع تعريفي مبني بواجهة 'Terminal'، يعكس تركيزي على أدوات الكونسول والكفاءة. يتضمن الوضع الليلي وتبديل اللغات والمصادقة القائمة على الموقع الجغرافي.",
+    imageURL: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=300&fit=crop",
+    tags: ["JavaScript", "HTML5", "CSS3", "jQuery"]
   },
   {
     titleEN: "Raspberry Pi Cluster",
     titleAR: "مجموعة Raspberry Pi",
-    descriptionEN: "Local server infrastructure running Dockerized microservices on Raspberry Pi hardware.",
-    descriptionAR: "بنية تحتية لخادم محلي يشغل خدمات مصغرة باستخدام Docker على أجهزة Raspberry Pi."
+    descriptionEN: "Local server infrastructure running Dockerized microservices on Raspberry Pi hardware. Implements distributed computing with efficient resource management and load balancing.",
+    descriptionAR: "بنية تحتية لخادم محلي يشغل خدمات مصغرة باستخدام Docker على أجهزة Raspberry Pi مع إدارة الموارد بكفاءة.",
+    imageURL: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500&h=300&fit=crop",
+    tags: ["Docker", "Linux", "Microservices", "IoT"]
   },
   {
     titleEN: "AI Database LLM Integration",
     titleAR: "دمج قاعدة البيانات مع AI",
-    descriptionEN: "Built an AI-powered system that connects your database with an LLM, allowing you to query databases in natural English. The system translates conversations into SQL queries and applies them to the database, returning results intelligently. Developed as part of the Microsoft Azure competition at the Google Student Club in our university.",
-    descriptionAR: "بنيت نظام قوي يربط قاعدة البيانات الخاصة بك مع LLM ذكي..."
+    descriptionEN: "Built an AI-powered system that connects databases with an LLM, allowing natural language querying. Translates conversations into SQL queries and returns intelligent results. Developed for the Microsoft Azure competition.",
+    descriptionAR: "نظام ذكي يربط قاعدة البيانات مع نموذج لغة كبير. يترجم المحادثات إلى استعلامات SQL ويعيد النتائج بذكاء. تم تطويره للمسابقة على منصة Azure.",
+    imageURL: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=500&h=300&fit=crop",
+    tags: ["AI", "Python", "SQL", "Azure"]
   },
   {
-    titleEN: "Wujha Trip - Tourism Software",
-    titleAR: "وجهة ترب - برمجيات السياحة",
-    descriptionEN: "A complete, full-featured tourism software application developed during my software engineering course. Wujha Trip is a comprehensive web application that offers all services to tourists and provides online tourism mentoring. It serves as a complete platform for travel planning, booking, and expert guidance.",
-    descriptionAR: "تطبيق برمجيات سياحية شامل وكامل الميزات تم تطويره خلال مقرري..."
+    titleEN: "Wujha Trip - Tourism Platform",
+    titleAR: "وجهة ترب - منصة السياحة",
+    descriptionEN: "A comprehensive tourism software application offering complete travel planning, booking, and expert guidance. Full-featured web platform with user authentication, booking system, and tourism mentoring services.",
+    descriptionAR: "تطبيق برمجيات سياحية شامل يوفر خدمات الحجز والتخطيط والإرشادات السياحية. منصة ويب متكاملة مع نظام المصادقة والحجز والاستشارات.",
+    imageURL: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=500&h=300&fit=crop",
+    tags: ["PHP", "MySQL", "Laravel", "Bootstrap"]
   }
 ];
 
@@ -291,13 +342,17 @@ function renderProjects(){
   projectsGrid.innerHTML = '';
 
   projects.forEach(project => {
+    const tagsHTML = project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('');
     const projectsHTML = `
-        <div class="col-md-6">
-        <div class="card h-100">
+        <div class="col-lg-6 col-md-12">
+        <div class="card h-100 project-card">
+          <img src="${project.imageURL}" alt="${project.titleEN}" class="card-img-top project-image">
           <div class="card-body">
-            <h3 class="card-title">${project.titleEN}</h3>
-            <p data-lang="en ltr">${project.descriptionEN}</p>
-            <p data-lang="ar">${project.descriptionAR}</p>
+            <h3 class="card-title" data-lang="en ltr">${project.titleEN}</h3>
+            <h3 class="card-title" data-lang="ar">${project.titleAR}</h3>
+            <p class="card-text" data-lang="en ltr">${project.descriptionEN}</p>
+            <p class="card-text" data-lang="ar">${project.descriptionAR}</p>
+            <div class="project-tags">${tagsHTML}</div>
           </div>
         </div>
       </div>

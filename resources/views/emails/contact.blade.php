@@ -1,59 +1,27 @@
-<!--
-  Email Template Hints & Structure
-  
-  This is a Blade template that defines what the email body looks like.
-  Blade is Laravel's templating engine - it allows you to use PHP variables
-  and logic in HTML files.
-  
-  Available variable: $contact (passed from ContactEmail class)
-  You can access: $contact->first_name, $contact->last_name, $contact->email, 
-                  $contact->subject, $contact->message, $contact->created_at
--->
+@component('mail::message')
+# New Contact Submission
 
-<!DOCTYPE html>
-<html>
-<head>
-    <!-- HINT 1: Add inline CSS for email styling -->
-    <!-- Note: Email clients don't support external stylesheets, so use <style> tags -->
-    <!-- TODO: Add CSS for body, container, header, content, labels, footer -->
-</head>
-<body>
-    <div class="container">
-        
-        <!-- HINT 2: Create a header section -->
-        <!-- Display a title like "New Contact Form Submission" -->
-        <!-- TODO: Add header HTML with title -->
+Hello,
 
-        <div class="content">
-            
-            <!-- HINT 3: Display introduction text -->
-            <!-- Something like "You have received a new contact form submission..." -->
-            <!-- TODO: Add introduction text -->
+You have received a new message from your portfolio website.
 
-            <!-- HINT 4: Display contact's name and email -->
-            <!-- Use: {{ $contact->full_name }} and {{ $contact->email }} -->
-            <!-- Pattern: <p class="label">From:</p> <p>{{ $contact->full_name }}<br>{{ $contact->email }}</p> -->
-            <!-- TODO: Display name and email -->
+**Contact Information:**
+- **Name:** {{ $contact->full_name }}
+- **Email:** {{ $contact->email }}
+- **Subject:** {{ $contact->subject }}
 
-            <!-- HINT 5: Display the subject -->
-            <!-- Use: {{ $contact->subject }} -->
-            <!-- TODO: Display subject -->
+**Message:**
 
-            <!-- HINT 6: Display the message -->
-            <!-- Use: {{ $contact->message }} -->
-            <!-- TODO: Display message -->
+{{ $contact->message }}
 
-            <!-- HINT 7: Display the date/time submitted -->
-            <!-- Use: {{ $contact->created_at->format('F j, Y \a\t g:i A') }} -->
-            <!-- TODO: Display submission date/time -->
+---
 
-        </div>
+**Submitted at:** {{ $contact->created_at->format('F j, Y \a\t g:i A') }}
 
-        <!-- HINT 8: Create a footer section -->
-        <!-- Display something like "This email was sent from your contact form at [website]" -->
-        <!-- Use: {{ config('app.url') }} to get the website URL -->
-        <!-- TODO: Add footer HTML -->
+@component('mail::button', ['url' => url('/admin/contacts/' . $contact->id)])
+View in Dashboard
+@endcomponent
 
-    </div>
-</body>
-</html>
+Thanks,<br>
+{{ config('app.name') }}
+@endcomponent

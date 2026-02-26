@@ -14,14 +14,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// HINT: Create a POST route for contact form submissions
-// Pattern: Route::post('/contact', [ControllerName::class, 'methodName']);
-// Questions to answer:
-//   1. What controller should handle this? (ContactController)
-//   2. What method in that controller? (store)
-// TODO: Write your route here
+use App\Http\Controllers\ContactController;
 
-// HINT: Create a GET route to retrieve a specific contact by ID
-// Pattern: Route::get('/contact/{id}', [ControllerName::class, 'methodName']);
-// This allows you to fetch a contact by its database ID
-// TODO: Write your route here
+// Contact form submission endpoint
+Route::post('/contact', [ContactController::class, 'store']);
+
+// Retrieve a specific contact by ID
+Route::get('/contact/{id}', [ContactController::class, 'show']);
