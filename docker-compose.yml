@@ -107,7 +107,7 @@ services:
 
 
   # ========================================
-  # SERVICE 3: POSTGRESQL DATABASE
+  # SERVICE 3: MYSQL DATABASE
   # ========================================
   # Purpose: Persistent data storage for both backends
   # Stores user data, session info, application state
@@ -115,12 +115,11 @@ services:
   database:
     
     # image - Pre-built Database Image
-    # Concept: Use official PostgreSQL image (no custom Dockerfile needed)
-    # Our needs: Standard PostgreSQL server, no customization required
-    image: postgres:15-alpine
-    # - postgres = Official PostgreSQL image from Docker Hub
-    # - 15 = PostgreSQL version 15
-    # - alpine = Lightweight Linux base (~80MB vs ~300MB)
+    # Concept: Use official MySQL image (no custom Dockerfile needed)
+    # Our needs: Standard MySQL server, no customization required
+    image: mysql:8.0
+    # - mysql = Official MySQL image from Docker Hub
+    # - 8.0 = MySQL version 8.0 (latest stable)
     # - No "build" section because we're not building custom code
     
     # restart - Restart Policy
@@ -130,14 +129,6 @@ services:
     # - unless-stopped = Restart on failure, but not if manually stopped
     # - Other options: "no", "always", "on-failure"
     # - Ensures database comes back up after crashes or server reboots
-    
-    # user - Container User
-    # Concept: Which Linux user runs processes inside container
-    # Our needs: Run as 'postgres' user for security and permissions
-    user: postgres
-    # - postgres = Standard PostgreSQL user
-    # - Avoids running as root (security best practice)
-    # - Ensures correct file ownership for database files
     
     # ports - Database Port Mapping
     # Concept: Expose PostgreSQL to host machine
@@ -153,35 +144,44 @@ services:
     # Concept: Configuration passed to container at runtime
     # Our needs: Set database name, user credentials
     environment:
-      # POSTGRES_DB - Database Name
-      # Concept: Name of the default database to create
-      # Our needs: Application-specific database
-      - POSTGRES_DB=terminalwebsite
-      # - Creates database named "terminalwebsite"
-      # - Used in connection strings: postgres://user@host/terminalwebsite
-      
-      # POSTGRES_USER - Database Username
-      # Concept: Superuser account for database administration
-      # Our needs: Admin account for our application
-      - POSTGRES_USER=nazarnagi
-      # - Creates user "nazarnagi" with full privileges
-      # - Used for database connections from Go/PHP
-      
-      # POSTGRES_PASSWORD - Database Password
-      # Concept: Password for the POSTGRES_USER
-      # Our needs: Secure database access
-      - POSTGRES_PASSWORD=admisn0617*
+      # MYSQL_ROOT_PASSWORD - Root Password (Required)
+      # Concept: Password for MySQL root user
+      # Our needs: Administrative access to MySQL
+      - MYSQL_ROOT_PASSWORD=admisn0617*
+      # - Root user is created automatically by MySQL
+      # - Required for MySQL container to start
       # - WARNING: Storing passwords in docker-compose.yml is insecure!
       # - Better: Use .env file or Docker secrets
-      # - TODO: Move to environment variable: ${DB_PASSWORD}
+      
+      # MYSQL_DATABASE - Database Name
+      # Concept: Name of the default database to create
+      # Our needs: Application-specific database
+      - MYSQL_DATABASE=terminalwebsite
+      # - Creates database named "terminalwebsite"
+      # - Used in connection strings: mysql://user@host/terminalwebsite
+      
+      # MYSQL_USER - Database Username
+      # Concept: Non-root user account for database access
+      # Our needs: Application user for Go/PHP
+      - MYSQL_USER=nazarnagi
+      # - Creates user "nazarnagi" with privileges on MYSQL_DATABASE
+      # - Used for application connections (not root)
+      
+      # MYSQL_PASSWORD - User Password
+      # Concept: Password for the MYSQL_USER
+      # Our needs: Secure database access
+      - MYSQL_PASSWORD=admisn0617*
+      # - Password for "nazarnagi" user
+      # - WARNING: Storing passwords in docker-compose.yml is insecure!
+      # - Better: Use .env file or Docker secrets
     
     # volumes - Persistent Storage
     # Concept: Maps Docker volume to container directory for data persistence
     # Our needs: Database data must survive container restarts/deletions
     volumes:
-      - postgres-data:/var/lib/postgresql/data
-      # - postgres-data = Named volume (defined below)
-      # - /var/lib/postgresql/data = Where PostgreSQL stores all data
+      - mysql-data:/var/lib/mysql
+      # - mysql-data = Named volume (defined below)
+      # - /var/lib/mysql = Where MySQL stores all data
       # - Without this, all data lost when container stops!
       # - Volume persists even if you "docker-compose down"
     
@@ -198,9 +198,9 @@ services:
     healthcheck:
       # test - Health Check Command
       # Concept: Command that returns 0 (success) if healthy
-      # Our needs: Use PostgreSQL's built-in readiness check
-      test: ["CMD", "pg_isready"]
-      # - pg_isready = PostgreSQL utility that checks if server accepts connections
+      # Our needs: Use MySQL's built-in readiness check
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      # - mysqladmin ping = MySQL utility that checks if server accepts connections
       # - Returns 0 if database is ready, non-zero otherwise
       # - CMD format runs command without shell
       
@@ -213,7 +213,7 @@ services:
       # timeout - Check Timeout
       # Concept: Max time to wait for health check to complete
       timeout: 5s
-      # - If pg_isready doesn't respond in 5s, mark as failed
+      # - If mysqladmin ping doesn't respond in 5s, mark as failed
       
       # retries - Failure Threshold
       # Concept: How many consecutive failures before marking unhealthy
@@ -224,9 +224,9 @@ services:
       # start_period - Grace Period
       # Concept: Time to allow for initial startup before counting failures
       # Our needs: Database initialization takes time
-      start_period: 30s
-      # - Don't count failures in first 30 seconds
-      # - Allows time for PostgreSQL to initialize data directory
+      start_period: 40s
+      # - Don't count failures in first 40 seconds
+      # - Allows time for MySQL to initialize data directory and start
 
 
 # ========================================
@@ -236,12 +236,12 @@ services:
 # Our needs: Database data must survive container lifecycle (stop, restart, delete)
 volumes:
   
-  # postgres-data - Database Storage Volume
+  # mysql-data - Database Storage Volume
   # Concept: Docker-managed storage location on host machine
-  # Our needs: Persistent storage for PostgreSQL database files
-  postgres-data:
+  # Our needs: Persistent storage for MySQL database files
+  mysql-data:
     # - No configuration needed (uses defaults)
-    # - Docker creates volume in: /var/lib/docker/volumes/postgres-data
+    # - Docker creates volume in: /var/lib/docker/volumes/mysql-data
     # - Data persists even after "docker-compose down"
     # - Only deleted with "docker-compose down -v" or "docker volume rm"
     # - Shared between container restarts and rebuilds
