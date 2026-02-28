@@ -36,13 +36,13 @@ services:
     image: backend-php:latest
     # - Names the built PHP image
     
-    # ports - PHP Port Mapping
+    # ports - Web Server Port Mapping
     # Concept: Expose service on a port accessible from host
-    # Our needs: Run backend on a specific port
+    # Our needs: Run web server on a specific port
     ports:
-      - "9000:9000"
-      # - 9000 (left) = Accessible at localhost:9000
-      # - 9000 (right) = PHP-FPM typically runs on 9000
+      - "8000:80"
+      # - 8000 (left) = Accessible at localhost:8000
+      # - 80 (right) = Default HTTP port
     
     # networks - Connect to Shared Network
     networks:
