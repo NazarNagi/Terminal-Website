@@ -54,6 +54,7 @@ body {
 }
 
 header {
+  position: sticky !important;
   background-color: var(--color-background);
   color: var(--color-primary);
   padding: 20px;
@@ -61,11 +62,12 @@ header {
   box-shadow: 8px 8px 0px var(--color-primary);
   margin: 15px;
   z-index: 1000;
-  width: 1000vh;
+  width: 100%;
   height: auto;
   min-height: 100px;
   display: flex;
   justify-content: center;
+  top: 0;
 }
 
 header .container {
