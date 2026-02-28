@@ -20,8 +20,7 @@ A modern, responsive portfolio website featuring a retro aesthetic with teal col
 - **Xterm.js**: Terminal emulation (for CLI interface)
 
 ### Backend & DevOps
-- **Go (Golang)**: Backend API service
-- **PHP (Laravel)**: Alternative backend service
+- **PHP (Laravel)**: Backend service
 - **MySQL**: Database management
 - **Docker**: Containerized development environment
 - **Docker Compose**: Multi-container orchestration
@@ -36,8 +35,7 @@ Terminal-Website/
 │   ├── css/               # Stylesheets
 │   ├── js/                # JavaScript files
 │   └── assets/            # Images and documents
-├── backend-go/            # Go backend service
-├── backend-php/           # PHP/Laravel backend
+├── app/                   # PHP/Laravel backend
 ├── database/              # SQL schemas and migrations
 └── docker-compose.yml     # Docker configuration
 ```
@@ -74,7 +72,7 @@ docker-compose up -d
 
 This is a co-op training project with a 7-day deadline, designed to practice and demonstrate proficiency across the full web development stack:
 - Frontend: HTML, CSS, JavaScript, jQuery
-- Backend: Go, PHP (Laravel)
+- Backend: PHP (Laravel)
 - Database: MySQL
 - DevOps: Docker containerization
 - Modern development practices and responsive design

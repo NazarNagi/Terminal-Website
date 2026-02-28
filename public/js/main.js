@@ -40,7 +40,9 @@ function checkLocation(onSuccess, onError, displayElement){
             const userLat = position.coords.latitude;
             const userLng = position.coords.longitude;
             const distance = getPrecisionDistance(userLat, userLng, target.lat, target.lng);
-
+          
+            // Using Cookies
+           
             if (distance > maxRadiusMeter) {
                 const errorMsg = `Access Denied: You are ${Math.round(distance)}m away from the required location (max: ${maxRadiusMeter}m)`;
                 if (displayElement) {

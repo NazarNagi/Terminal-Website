@@ -85,7 +85,7 @@ if(event.key === 'Enter'){
             display.innerHTML += `<div class="command-line"><span style="color: #0f0;">$nazar@terminal:~$</span> ${textArea.value}</div>`;
             display.innerHTML += `<pre>Technical Skills:
             ----------------
-            Languages:   JavaScript, Python, Go, PHP, HTML, CSS
+            Languages:   JavaScript, Python, PHP, HTML, CSS
             Frameworks:  React, Node.js, Express, jQuery
             Databases:   MySQL, PostgreSQL, MongoDB
             Tools:       Git, Docker, VS Code

@@ -24,7 +24,7 @@ CREATE TABLE command_logs (
     command_typed VARCHAR(255),        -- What the visitor typed
     ip_address VARCHAR(45),            -- Visitor IP
     status_code INT,                   -- 200 (Found), 404 (Command not found)
-    execution_time_ms FLOAT,           -- How fast Go processed it (Flex!)
+    execution_time_ms FLOAT,           -- Execution time in milliseconds
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

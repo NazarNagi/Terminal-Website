@@ -2,7 +2,7 @@
 # DOCKER COMPOSE CONFIGURATION
 # ========================================
 # Purpose: Orchestrate multiple containers to work together as one application
-# Defines 3 services: Go backend, PHP backend, and MySQL database
+# Defines services: PHP backend and MySQL database
 # All services communicate through a shared network
 
 
@@ -10,20 +10,20 @@
 # SERVICES
 # ----------------------------------------
 # Concept: Services are individual containers that make up your application
-# Each service can be a different technology (Go, PHP, database, etc.)
+# Each service can be a different technology (PHP, database, etc.)
 
 services:
 
   # ========================================
   # SERVICE: PHP BACKEND
   # ========================================
-  # Purpose: Additional backend service for Laravel/PHP applications
-  # Runs alongside Go backend
+  # Purpose: Backend service for Laravel/PHP applications
+  # Main application backend
   
   backend-php:
     
     # BUILD - Build PHP Image
-    # Concept: Same as backend-go, builds from Dockerfile
+    # Concept: Builds an image from source files in a directory
     # Our needs: Custom PHP application with specific dependencies
     build: 
       context: ./backend-php
@@ -37,19 +37,17 @@ services:
     # - Names the built PHP image
     
     # ports - PHP Port Mapping
-    # Concept: Expose PHP service on different port than Go
-    # Our needs: Run both backends simultaneously without port conflicts
+    # Concept: Expose service on a port accessible from host
+    # Our needs: Run backend on a specific port
     ports:
       - "9000:9000"
       # - 9000 (left) = Accessible at localhost:9000
       # - 9000 (right) = PHP-FPM typically runs on 9000
-      # - Prevents collision with Go's port 8000
     
     # networks - Connect to Shared Network
     networks:
       - app-network
-      # - Same network as backend-go and database
-      # - PHP can talk to database at "database:3306" (MySQL port)
+      # - Shared network for inter-service communication
     
     # depends_on - Service Dependencies
     # Concept: Ensures database is started before PHP tries to connect
@@ -118,7 +116,7 @@ services:
       
       # MYSQL_USER - Database Username
       # Concept: Non-root user account for database access
-      # Our needs: Application user for Go/PHP
+      # Our needs: Application user for database access
       - MYSQL_USER=nazarnagi
       # - Creates user "nazarnagi" with privileges on MYSQL_DATABASE
       # - Used for application connections (not root)
@@ -155,10 +153,9 @@ services:
     # networks - Database Network
     networks:
       - app-network
-      # - Accessible to backend-go and backend-php
+      # - Accessible to backend and database services
       # - Services connect using hostname "database"
       # - Example connection strings:
-      #   Go:   mysql://nazarnagi:admisn0617*@database:3306/terminalwebsite
       #   PHP:  mysql://nazarnagi:admisn0617*@database:3306/terminalwebsite
       #   Laravel: DB_HOST=database DB_PORT=3306
     
@@ -226,7 +223,7 @@ networks:
   
   # app-network - Application Network
   # Concept: Isolated network for all application services
-  # Our needs: Secure communication between Go, PHP, and database
+  # Our needs: Secure communication between PHP and database
   app-network:
     # driver - Network Driver Type
     # Concept: Defines how network operates
