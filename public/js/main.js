@@ -3,6 +3,33 @@ const allRightsReserved = document.getElementById("rightsSection");
 const d = new Date();
 allRightsReserved.innerHTML = `&copy; ${d.getFullYear()} NazarNagi. All Rights Reserved.`;
 
+// Hamburger Menu Toggle
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+const navLinks = navMenu.querySelectorAll('a');
+
+navToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  navToggle.classList.toggle('active');
+  navMenu.classList.toggle('mobile-open');
+});
+
+// Close menu when a link is clicked
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    navToggle.classList.remove('active');
+    navMenu.classList.remove('mobile-open');
+  });
+});
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('header')) {
+    navToggle.classList.remove('active');
+    navMenu.classList.remove('mobile-open');
+  }
+});
+
 // Helper to calculate distance in meters (Haversine formula)
 function getPrecisionDistance(lat1, lon1, lat2, lon2) {
     const R = 6371e3; // metres
