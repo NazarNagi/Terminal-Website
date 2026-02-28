@@ -26,11 +26,11 @@ services:
     # Concept: Builds an image from source files in a directory
     # Our needs: Custom PHP application with specific dependencies
     build: 
-      context: ./backend-php
-      # - Path to PHP source code directory
+      context: .
+      # - Project root directory
       
-      dockerfile: dockerfile
-      # - Uses dockerfile in backend-php folder
+      dockerfile: Dockerfile
+      # - Uses Dockerfile in project root
     
     # image - PHP Image Tag
     image: backend-php:latest
