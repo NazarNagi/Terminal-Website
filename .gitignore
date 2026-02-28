@@ -4,7 +4,7 @@
 # Ignore documentation files
 REQUIREMENTS.md
 STRUCTURE_GUIDE.md
-Terminal_TASKS.md
+Terminal-TASKS.md
 CODE_WALKTHROUGH.md
 LARAVEL_CONTACT_GUIDE.md
 FULL_STACK_STUDY_GUIDE.md
