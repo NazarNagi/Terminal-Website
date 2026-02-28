@@ -1,4 +1,4 @@
-#Website Portfolio
+# Website Portfolio
 
 A modern, responsive portfolio website featuring a retro aesthetic with teal color scheme, dark/light mode toggle, and an interactive terminal interface. Built as a full-stack web development practice project.
 
