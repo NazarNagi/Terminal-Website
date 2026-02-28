@@ -1,0 +1,16 @@
+# Ignore all PHP files
+*.php
+
+# Ignore documentation files
+REQUIREMENTS.md
+STRUCTURE_GUIDE.md
+Terminal_TASKS.md
+CODE_WALKTHROUGH.md
+LARAVEL_CONTACT_GUIDE.md
+
+public/idea.html
+# Ignore common development files
+node_modules/
+vendor/
+.env
+.DS_Store
